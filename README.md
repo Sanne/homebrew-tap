@@ -48,16 +48,17 @@ The incus-spawn release workflow updates `Formula/incus-spawn.rb` (and `incus-sp
 [docs/dev/HOMEBREW.md](https://github.com/Sanne/incus-spawn/blob/main/docs/dev/HOMEBREW.md). If that step
 fails, update the formula by hand after the release, keeping the `depends_on macos:` line:
 
-1. **Update version** in `Formula/incus-spawn.rb`
+1. **Update version** in `Formula/incus-spawn.rb`: the `version` line, and the `v<version>` in each
+   resource's `url`
 
-2. **Compute SHA256 hashes**:
+2. **Look up the SHA256 hashes** of the five files the formula downloads, in the release's own sums:
    ```bash
-   VERSION=0.1.28
-   curl -sL https://github.com/Sanne/incus-spawn/releases/download/v${VERSION}/incus-spawn-macos-aarch64 | shasum -a 256
-   curl -sL https://github.com/Sanne/incus-spawn/releases/download/v${VERSION}/git-remote-isx | shasum -a 256
+   VERSION=X.Y.Z
+   curl -fsSL https://github.com/Sanne/incus-spawn/releases/download/v${VERSION}/SHA256SUMS |
+     grep -E ' (incus-spawn-macos-aarch64|isx-proxy-macos-aarch64|isx-vm-macos-aarch64|git-remote-isx|completions\.tar\.gz)$'
    ```
 
-3. **Update SHA256 values** in the formula
+3. **Update all five SHA256 values** in the formula
 
 4. **Test locally**:
    ```bash
