@@ -35,10 +35,22 @@ brew install Sanne/tap/incus-spawn
 
 ## Maintaining This Tap
 
+Edit formulas in Homebrew's own checkout of this tap. Homebrew installs a formula by its name, from
+that checkout, and refuses the path of a formula file:
+
+```bash
+brew tap Sanne/tap
+brew update
+cd "$(brew --repository Sanne/tap)"
+```
+
+The test commands below set `HOMEBREW_NO_AUTO_UPDATE=1`, since an update that brings new commits to
+the tap stashes your uncommitted edits, and the install would then test the formula without them.
+
 ### Adding a New Formula
 
 1. Create `Formula/<tool-name>.rb`
-2. Test: `brew install --build-from-source Formula/<tool-name>.rb`
+2. Test: `HOMEBREW_NO_AUTO_UPDATE=1 brew install --build-from-source Sanne/tap/<tool-name>`
 3. Commit and push
 
 ### Updating incus-spawn
@@ -62,7 +74,7 @@ fails, update the formula by hand after the release, keeping the `depends_on mac
 
 4. **Test locally**:
    ```bash
-   brew install --build-from-source Formula/incus-spawn.rb
+   HOMEBREW_NO_AUTO_UPDATE=1 brew install --build-from-source Sanne/tap/incus-spawn
    isx --version
    brew uninstall incus-spawn
    ```
