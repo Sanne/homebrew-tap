@@ -11,15 +11,11 @@ CLI tool for managing isolated Incus-based development environments.
 **Installation:**
 
 ```bash
-brew tap Sanne/tap
-brew install incus-spawn
-```
-
-Or in one command:
-
-```bash
 brew install Sanne/tap/incus-spawn
 ```
+
+Use the full name: since Homebrew 6, `brew install incus-spawn` is refused until you trust the
+formula, and installing it by its full name does that.
 
 **Requirements:**
 - Apple Silicon (arm64) Mac. Intel Macs are not supported since the first release on Quarkus 4
