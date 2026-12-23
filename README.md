@@ -45,7 +45,7 @@ brew install Sanne/tap/incus-spawn
 
 The incus-spawn release workflow updates `Formula/incus-spawn.rb` (and `incus-spawn-dev.rb` for
 `-dev` tags) automatically, including the `depends_on macos:` minimum; see
-[docs/HOMEBREW.md](https://github.com/Sanne/incus-spawn/blob/main/docs/HOMEBREW.md). If that step
+[docs/dev/HOMEBREW.md](https://github.com/Sanne/incus-spawn/blob/main/docs/dev/HOMEBREW.md). If that step
 fails, update the formula by hand after the release, keeping the `depends_on macos:` line:
 
 1. **Update version** in `Formula/incus-spawn.rb`
