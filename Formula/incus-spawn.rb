@@ -1,33 +1,33 @@
 class IncusSpawn < Formula
   desc "Safe sandboxes for AI coding agents"
   homepage "https://isx.run"
-  version "0.6.6"
+  version "0.6.7"
   license "Apache-2.0"
 
   url "https://github.com/Sanne/incus-spawn/releases/download/v#{version}/incus-spawn-macos-aarch64"
-  sha256 "91f4993edecff756b3a4bb26bfe11744c43fb7736649b0183ffa45888b88a240"
+  sha256 "9c1c3e0d70a4a53a25d7c369bb398e7de9e4b349044900b48ff28ea396bad8ea"
 
   depends_on macos: :sequoia
   depends_on arch: :arm64
 
   resource "isx-proxy" do
-    url "https://github.com/Sanne/incus-spawn/releases/download/v0.6.6/isx-proxy-macos-aarch64"
-    sha256 "6388074d4018f555e478f43c7bb0df14bfb4838754a9673b173fd4b03fe323ef"
+    url "https://github.com/Sanne/incus-spawn/releases/download/v0.6.7/isx-proxy-macos-aarch64"
+    sha256 "297e651451f8038bbf091874fd3480c5d9a7fe46a286f869816910b42ffeead5"
   end
 
   resource "isx-vm" do
-    url "https://github.com/Sanne/incus-spawn/releases/download/v0.6.6/isx-vm-macos-aarch64"
-    sha256 "05ec555aec5f29361e127ca6943faa067095ddffded8a2796890c967bf9a54c2"
+    url "https://github.com/Sanne/incus-spawn/releases/download/v0.6.7/isx-vm-macos-aarch64"
+    sha256 "26e4956ab44ca5aa40c47155de4fd255d6284b2e222cb08e0fa2c9483692a589"
   end
 
   resource "git-remote-isx" do
-    url "https://github.com/Sanne/incus-spawn/releases/download/v0.6.6/git-remote-isx"
+    url "https://github.com/Sanne/incus-spawn/releases/download/v0.6.7/git-remote-isx"
     sha256 "3a0d717f18c6d35fc27266e291e3b91f725cdc17b272db7b2995abe4b72cf4b6"
   end
 
   resource "completions" do
-    url "https://github.com/Sanne/incus-spawn/releases/download/v0.6.6/completions.tar.gz"
-    sha256 "d4379c7f384c4efa2d165231c90bb5597680dbb03cf24d5dc63f3cc38c04ded4"
+    url "https://github.com/Sanne/incus-spawn/releases/download/v0.6.7/completions.tar.gz"
+    sha256 "2b1d167f39f0f8f7dc5cfed2278558e49f8bad21121e5ad34652aba665e50e17"
   end
 
   def install
@@ -69,13 +69,6 @@ class IncusSpawn < Formula
 
       To launch the interactive TUI:
         isx
-
-      Upgrading from isx 0.5.3 or earlier, whose VM ran under vfkit:
-        quit the isx TUI and every isx mcp, then run
-        isx proxy restart
-        isx vm restart
-      Afterwards brew autoremove removes vfkit. Details:
-      https://isx.run/docs/faq#how-do-i-upgrade-a-mac-whose-vm-ran-with-vfkit
 
       Documentation: https://isx.run/docs
     EOS
